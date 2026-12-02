@@ -143,6 +143,7 @@ export const EXHIBITS = [
     title: 'News',
     venue: 'Recent updates',
     list: [
+      ['2026-12', 'Awarded a Chancellor’s Graduate Research Grant by UNL for the Fall 2026 cycle.'],
       ['2026-09', 'Our XR and AI first-responder training portal is presented in the NEC4 Jumpstart webinar.'],
       ['2026-08', 'Served as a judge at the UNL Office of Graduate Studies Summer Research Symposium 2026.'],
       ['2026-08', 'Our study on occupational risk prioritization is published in Scientific Reports.'],
@@ -446,6 +447,7 @@ export const EXHIBITS = [
     title: 'Awards & Recognition',
     venue: 'Fellowships, grants, results',
     list: [
+      ['2026-12', 'Chancellor’s Graduate Research Grant, UNL, Fall 2026 cycle.'],
       ['2026-06', 'Calvin C. Solem Fellowship for the 2026–27 academic year, Durham School of Architectural Engineering and Construction.'],
       ['2026-05', 'Chancellor’s Graduate Research Grant travel award, UNL, Spring 2026 cycle.'],
       ['2024-11', 'IELTS 7.5 overall.'],
