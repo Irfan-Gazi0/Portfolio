@@ -218,7 +218,7 @@ body {
   padding-top: 52px; /* clears the fixed nav; must not live on .wrap, whose
                         `padding: 0 24px` shorthand would reset it */
   font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 17.5px;
+  font-size: 16.5px;
   line-height: 1.62;
   color: var(--ink);
   background: var(--page-bg);
@@ -270,7 +270,7 @@ nav ul {
 }
 nav ul li a {
   display: block; padding: 5px 10px; border-radius: 6px;
-  font-size: 14.5px; font-weight: 600; letter-spacing: .005em;
+  font-size: 13.5px; font-weight: 600; letter-spacing: .005em;
   color: var(--ink-soft);
   transition: color .18s ease, background .18s ease;
 }
@@ -281,7 +281,7 @@ nav ul li a.active { color: var(--accent); background: var(--accent-soft); }
 a.nav-xr {
   flex: none; height: 32px; padding: 0 10px; border-radius: 8px;
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 14px; font-weight: 600; color: var(--ink-soft);
+  font-size: 13px; font-weight: 600; color: var(--ink-soft);
   border: 1px solid var(--rule);
   transition: color .18s ease, border-color .18s ease, background .18s ease;
 }
@@ -338,7 +338,7 @@ section:last-of-type { padding-bottom: 8px; }
 
 h2.section-heading {
   margin: 0 0 20px;
-  font-size: 25px; font-weight: 600; letter-spacing: -0.012em;
+  font-size: 24px; font-weight: 600; letter-spacing: -0.012em;
   color: var(--ink);
   display: inline-block; padding-bottom: 7px;
   background-image: linear-gradient(90deg, var(--ink-mute) 0%, var(--rule) 60%, transparent 100%);
@@ -375,14 +375,14 @@ h2.section-heading::before {
 .photo-lightbox.open { display: flex; }
 .photo-lightbox img { max-width: min(90vw, 640px); max-height: 88vh; border-radius: 12px; box-shadow: var(--shadow); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.hero h1 { grid-column: 1 / -1; margin: 0 0 -18px; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
-.hero .tagline { margin: 0 0 14px; font-size: 15px; color: var(--ink-mute); }
+.hero h1 { grid-column: 1 / -1; margin: 0 0 -18px; font-size: 31px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.hero .tagline { margin: 0 0 14px; font-size: 14px; color: var(--ink-mute); }
 
 /* What I am doing now and what I am open to — the two things a visitor
    scanning for ten seconds is actually looking for. */
 .status {
   margin: 0 0 14px; padding: 8px 13px;
-  font-size: 14px; line-height: 1.55; color: var(--ink-soft);
+  font-size: 13px; line-height: 1.55; color: var(--ink-soft);
   border: 1px solid var(--rule-faint); border-radius: 9px;
   background: var(--accent-softer);
 }
@@ -402,13 +402,13 @@ h2.section-heading::before {
 /* Focus areas, as their own row — the fastest read on the page. */
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; }
 .chips li {
-  font-size: 12.5px; font-weight: 600; letter-spacing: .01em;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .01em;
   padding: 3px 11px; border-radius: 999px;
   color: var(--ink-soft); background: var(--accent-softer);
   border: 1px solid var(--rule);
 }
 
-.xr-cta { margin-top: 16px; font-size: 14.5px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.xr-cta { margin-top: 16px; font-size: 13.5px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .xr-cta a {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 7px 14px; border-radius: 999px;
@@ -418,7 +418,7 @@ h2.section-heading::before {
 }
 .xr-cta a:hover { border-color: var(--accent); background: var(--accent-soft); }
 .xr-cta a svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.xr-cta span { color: var(--ink-mute); font-size: 13.5px; }
+.xr-cta span { color: var(--ink-mute); font-size: 12.5px; }
 
 .linkrow { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-start; align-items: center; }
 .linkrow a, .linkrow button.linklike {
@@ -432,11 +432,11 @@ h2.section-heading::before {
 :root[data-theme="dark"] .linkrow .ic-ink { filter: invert(1); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .linkrow .ic-ink { filter: invert(1); } }
 button.linklike { cursor: pointer; font: inherit; }
-#email-address { display: block; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+#email-address { display: block; margin-top: 10px; font-size: 12px; color: var(--ink-soft); }
 #email-address[hidden] { display: none; }
 .copy-btn {
   margin-left: 7px; padding: 1px 7px;
-  font: inherit; font-size: 12px; font-weight: 600; line-height: 1.5;
+  font: inherit; font-size: 11px; font-weight: 600; line-height: 1.5;
   color: var(--ink-mute); background: transparent;
   border: 1px solid var(--rule); border-radius: 5px; cursor: pointer;
   transition: color .18s ease, border-color .18s ease;
@@ -453,7 +453,7 @@ button.linklike { cursor: pointer; font: inherit; }
   width: 2px; background: var(--rule);
 }
 .news-scroll li {
-  position: relative; margin-bottom: 9px; font-size: 15px; color: var(--ink-soft); line-height: 1.55;
+  position: relative; margin-bottom: 9px; font-size: 14px; color: var(--ink-soft); line-height: 1.55;
 }
 .news-scroll li:last-child { margin-bottom: 2px; }
 .news-scroll li::before {
@@ -482,7 +482,7 @@ button.linklike { cursor: pointer; font: inherit; }
   margin-bottom: 18px;
 }
 .rgroup-head h3 {
-  margin: 0; font-size: 15.5px; font-weight: 700;
+  margin: 0; font-size: 14.5px; font-weight: 700;
   letter-spacing: -0.005em; color: var(--ink);
 }
 /* The same dot as h2.section-heading, one size down: hierarchy by scale
@@ -495,7 +495,7 @@ button.linklike { cursor: pointer; font: inherit; }
 }
 .rgroup-count {
   margin-left: auto;
-  font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em;
   color: var(--ink-mute); font-variant-numeric: tabular-nums;
 }
 /* --rule, not --rule-faint: at 11% alpha the rail vanished on the dark
@@ -547,7 +547,7 @@ button.linklike { cursor: pointer; font: inherit; }
 
 .venue {
   display: block; margin-bottom: 6px;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
   color: var(--ink-soft);
 }
 .venue.pending { color: var(--ink-mute); }
@@ -560,12 +560,12 @@ button.linklike { cursor: pointer; font: inherit; }
 .entry-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px;
   margin: 0 0 7px;
-  font-size: 14px; color: var(--ink-mute); line-height: 1.45;
+  font-size: 13px; color: var(--ink-mute); line-height: 1.45;
 }
 .state {
   display: inline-flex; align-items: center; gap: 6px; flex: none;
   padding: 2px 10px; border-radius: 999px;
-  font-size: 12px; font-weight: 600; letter-spacing: .01em;
+  font-size: 11px; font-weight: 600; letter-spacing: .01em;
   color: var(--ink-soft); background: var(--paper);
   border: 1px solid var(--rule);
 }
@@ -589,23 +589,23 @@ button.linklike { cursor: pointer; font: inherit; }
   object-fit: contain;
 }
 
-.entry-title { margin: 0 0 6px; font-size: 18.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.008em; }
+.entry-title { margin: 0 0 6px; font-size: 17.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.008em; }
 /* A title that opens the entry's own project page. Ink, not accent, so the
    list still reads as titles; the underline on hover says it goes somewhere. */
 .entry-title a { color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .18s ease, text-decoration-color .18s ease; }
 .entry-title a:hover, .entry-title a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
 .takeaway + .actions { margin-top: 10px; }
-.authors { margin: 0 0 8px; font-size: 15.5px; color: var(--ink-mute); line-height: 1.5; }
+.authors { margin: 0 0 8px; font-size: 14.5px; color: var(--ink-mute); line-height: 1.5; }
 .authors .me { font-weight: 700; color: var(--ink); }
-.takeaway { margin: 8px 0 0; font-size: 15.5px; color: var(--ink-soft); }
-.meta { margin: 8px 0 0; font-size: 14px; color: var(--ink-mute); }
+.takeaway { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+.meta { margin: 8px 0 0; font-size: 13px; color: var(--ink-mute); }
 .meta strong { color: var(--ink-soft); font-weight: 600; }
 
 /* Link buttons under each card: small boxed tabs, icon plus label. */
 .actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; }
 .actions a, .actions .is-pending {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 13.5px; font-weight: 400; line-height: 1.4;
+  font-size: 12.5px; font-weight: 400; line-height: 1.4;
   padding: 3px 10px; border-radius: 3px;
   border: 1px solid var(--rule); background: var(--surface); color: var(--ink-soft);
   transition: background .18s ease, border-color .18s ease, color .18s ease;
@@ -620,7 +620,7 @@ button.linklike { cursor: pointer; font: inherit; }
 details.more { margin-top: 12px; }
 details.more > summary {
   display: inline-block; cursor: pointer; list-style: none;
-  font-size: 13px; font-weight: 600; color: var(--ink-mute);
+  font-size: 12px; font-weight: 600; color: var(--ink-mute);
   padding: 1px 4px; border-radius: 4px;
 }
 details.more > summary::-webkit-details-marker { display: none; }
@@ -636,7 +636,7 @@ details.more > summary:hover { color: var(--ink); }
 }
 .more-figs figure:hover img { transform: scale(1.04); box-shadow: 0 0 20px 2px var(--accent), var(--shadow); }
 .more-figs svg { width: 100%; height: auto; background: transparent; }
-.more-figs figcaption { margin-top: 5px; font-size: 12.5px; color: var(--ink-mute); line-height: 1.4; }
+.more-figs figcaption { margin-top: 5px; font-size: 11.5px; color: var(--ink-mute); line-height: 1.4; }
 /* YouTube videos ship as a thumbnail link. The player (about 1 MB of YouTube
    script) loads only when someone presses play; without JavaScript the link
    simply opens YouTube. */
@@ -652,7 +652,7 @@ details.more > summary:hover { color: var(--ink); }
 }
 .yt:hover .yt-play, .yt:focus-visible .yt-play { background: #c4302b; }
 .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
-.fig-credit { margin: 6px 0 0; font-size: 12px; color: var(--ink-mute); line-height: 1.45; }
+.fig-credit { margin: 6px 0 0; font-size: 11px; color: var(--ink-mute); line-height: 1.45; }
 
 /* ---------- code repositories ----------
    The heading is what the thing does; the repo slug is filed underneath it as
@@ -666,14 +666,14 @@ details.more > summary:hover { color: var(--ink); }
 .repo:hover { border-color: var(--rule); box-shadow: var(--shadow); }
 .repo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
 .repo-title {
-  margin: 0; font-size: 17px; font-weight: 600;
+  margin: 0; font-size: 16px; font-weight: 600;
   line-height: 1.32; letter-spacing: -0.008em;
 }
 .repo .repo-slug {
   display: inline-flex; align-items: center; gap: 6px;
   margin: 6px 0 0;
   font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 12.5px; color: var(--ink-mute);
+  font-size: 11.5px; color: var(--ink-mute);
   overflow-wrap: anywhere; /* repo slugs are long unbroken tokens */
 }
 .repo .repo-slug svg { flex: none; width: 13px; height: 13px; fill: currentColor; }
@@ -682,21 +682,21 @@ details.more > summary:hover { color: var(--ink); }
 .repo-title a:hover, .repo-title a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .tag {
-  font-size: 11.5px; font-weight: 600; letter-spacing: .02em;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
   padding: 1px 7px; border-radius: 4px;
   color: var(--ink-mute); background: var(--surface); border: 1px solid var(--rule-faint);
 }
-.repo p { margin: 5px 0 0; font-size: 14.5px; color: var(--ink-soft); }
-.repo .paper-link { font-size: 13.5px; color: var(--ink-mute); }
+.repo p { margin: 5px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+.repo .paper-link { font-size: 12.5px; color: var(--ink-mute); }
 
 /* ---------- plain lists (education, honors, ...) ---------- */
 .entries { margin: 0; padding: 0; list-style: none; }
 .entries > li { margin-bottom: 16px; }
 .entries .row-title { font-weight: 600; }
-.entries .where { color: var(--ink-soft); font-size: 15px; }
-.entries .detail { color: var(--ink-mute); font-size: 14.5px; }
+.entries .where { color: var(--ink-soft); font-size: 14px; }
+.entries .detail { color: var(--ink-mute); font-size: 13.5px; }
 .when {
-  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  font-size: 12px; font-weight: 600; letter-spacing: .02em;
   color: var(--ink-mute); white-space: nowrap;
 }
 .plain { margin: 0; padding-left: 20px; }
@@ -705,11 +705,11 @@ details.more > summary:hover { color: var(--ink); }
 
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px 32px; margin: 0; }
 .skills > div { min-width: 0; }
-.skills dt { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute); }
-.skills dd { margin: 7px 0 0; font-size: 15px; color: var(--ink-soft); }
+.skills dt { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute); }
+.skills dd { margin: 7px 0 0; font-size: 14px; color: var(--ink-soft); }
 .skills dd.skill-list { display: flex; flex-wrap: wrap; gap: 5px; }
 .skills dd.skill-list span {
-  font-size: 12.5px; font-weight: 600;
+  font-size: 11.5px; font-weight: 600;
   padding: 2px 9px; border-radius: 5px;
   color: var(--ink-soft); background: var(--paper);
   border: 1px solid var(--rule-faint);
@@ -721,7 +721,7 @@ details.more > summary:hover { color: var(--ink); }
 footer {
   margin-top: 52px; padding: 22px 0 30px;
   border-top: 1px solid var(--rule-faint);
-  font-size: 13.5px; color: var(--ink-mute);
+  font-size: 12.5px; color: var(--ink-mute);
   display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
 }
 
@@ -737,7 +737,7 @@ footer {
   .entry-fig img, .entry-fig video { height: auto; aspect-ratio: 4 / 3; }
   .entry-fig.fig-fill { height: auto; aspect-ratio: 775 / 457; min-height: 0; }
   .rgroup-body { padding-left: 14px; }
-  .rgroup-head h3 { font-size: 14.5px; }
+  .rgroup-head h3 { font-size: 13.5px; }
   /* One bar on a phone: the anchors scroll sideways instead of wrapping to a
      second row, and every target is a full 44px tall for a thumb. */
   .nav-inner { padding: 0 12px; gap: 8px; }
@@ -745,7 +745,7 @@ footer {
   nav ul::-webkit-scrollbar { display: none; }
   /* A soft right edge says there is more of the bar to swipe to. */
   nav ul { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-  nav ul li a { display: flex; align-items: center; min-height: 44px; padding: 0 9px; font-size: 14px; white-space: nowrap; }
+  nav ul li a { display: flex; align-items: center; min-height: 44px; padding: 0 9px; font-size: 13px; white-space: nowrap; }
   a.nav-xr, .theme-toggle { height: 44px; min-width: 44px; justify-content: center; }
   .actions a, .actions .is-pending { min-height: 44px; align-items: center; padding-top: 0; padding-bottom: 0; }
   .linkrow a, .linkrow button.linklike { width: 44px; height: 44px; }
@@ -756,8 +756,8 @@ footer {
   .wrap { padding: 0 18px; }
   html { scroll-padding-top: 72px; }
   body { padding-top: 60px; }
-  h2.section-heading { font-size: 22px; }
-  .status { font-size: 13.5px; }
+  h2.section-heading { font-size: 21px; }
+  .status { font-size: 12.5px; }
 }
 /* Below 400px the 3D link keeps its icon and its name for screen readers, so
    the five anchors still have room to show. */
@@ -1079,7 +1079,7 @@ footer {
   <!-- ============ Code ============ -->
   <section id="code">
     <h2 class="section-heading">Code</h2>
-    <p style="color: var(--ink-soft); font-size: 15px; margin-bottom: 18px;">
+    <p style="color: var(--ink-soft); font-size: 14px; margin-bottom: 18px;">
       Glimpse of my coding journey. Take a sneak peek at my
       <a href="https://github.com/Irfan-Gazi0" target="_blank" rel="noopener">GitHub</a>.
     </p>
@@ -1138,7 +1138,7 @@ footer {
   <!-- ============ Projects ============ -->
   <section id="projects">
     <h2 class="section-heading">Projects</h2>
-    <p style="color: var(--ink-soft); font-size: 15px; margin-bottom: 20px;">
+    <p style="color: var(--ink-soft); font-size: 14px; margin-bottom: 20px;">
       Some notable academic projects I did.
     </p>
 
