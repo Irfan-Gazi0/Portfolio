@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Gaussian Splatting of a University Courtyard | Irfan Gazi</title>
+<meta name="description" content="A walkable 3D scene of a campus courtyard built from 1,617 photos, retrained with depth maps, sky masks and AI-repaired views." />
+<meta name="author" content="Irfan Gazi" />
+<link rel="canonical" href="https://irfan-gazi0.github.io/Portfolio/projects/courtyard-gaussian-splat.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="3D Gaussian Splatting of a University Courtyard" />
+<meta property="og:description" content="A walkable 3D scene of a campus courtyard built from 1,617 photos, retrained with depth maps, sky masks and AI-repaired views." />
+<meta property="og:image" content="https://irfan-gazi0.github.io/Portfolio/images/courtyard-before-after-haze.webp" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D00000'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3EIG%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+<link rel="stylesheet" href="project.css?v=6" />
+<style>
+  /* The flowcharts need more room than the text column. */
+  .media.wide { width: min(1120px, 100vw - 48px); margin-left: 50%; transform: translateX(-50%); }
+  #pipeline .media img, #gap-filling .media img { padding: 14px; }
+  @media (max-width: 768px) { .media.wide { width: 100%; margin-left: 0; transform: none; } }
+</style>
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('theme');
+      if (s === 'dark' || s === 'light') document.documentElement.setAttribute('data-theme', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back" href="../index.html#projects">&larr; Irfan Gazi</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="head">
+    <h1>3D Gaussian Splatting of a University Courtyard</h1>
+    <p class="people"><span class="me">Irfan Gazi</span></p>
+    <p class="venue-line">Course project &middot; CSCE 892: Spatial Interaction and Simulation &middot; Fall 2026</p>
+  </div>
+
+  <section id="videos" class="videos">
+    <a class="yt" href="https://www.youtube.com/watch?v=5w_0lO57MuE" data-yt="5w_0lO57MuE" target="_blank" rel="noopener" aria-label="Play video: UNL Campus Flythrough"><img src="https://i.ytimg.com/vi/5w_0lO57MuE/maxresdefault.jpg" width="1280" height="720" decoding="async" alt="" /><span class="yt-play" aria-hidden="true"></span></a>
+  </section>
+
+  <div class="prose">
+
+    <section id="abstract" class="abstract">
+      <h2>Overview</h2>
+      <p>
+        This is a 3D Gaussian splat of the courtyard in front of Kiewit Hall at the University of Nebraska&ndash;Lincoln, built from 1,617 iPhone photos. It began as the first assignment of the course, a wide-area reality capture digital twin. The first version looked good along the path where the photos were taken, but haze and smearing appeared once the camera left it. I went beyond the assignment to fix that, retraining the scene with depth maps, sky masks and extra views repaired by a diffusion model.
+      </p>
+    </section>
+
+    <section id="pipeline">
+      <h2>Pipeline Overview</h2>
+      <p>
+        RealityScan aligns the photos and exports the camera poses in COLMAP format, and a first splat is trained from them. Depth Anything V2 then estimates depth for each photo, and SegFormer masks the sky and people. Retraining starts from the first splat and fits the photos and the depth maps together, ignoring people. The sky is learned separately and placed as a dome around the scene.
+      </p>
+      <figure class="media wide">
+        <a href="../images/courtyard-pipeline.webp"><img src="../images/courtyard-pipeline.webp" width="2000" height="850" loading="lazy" decoding="async"
+             alt="Pipeline flowchart. 1,617 photos feed two branches: camera poses from RealityScan, which lead to a first splat that is hazy off the photo path, and depth and masks from Depth Anything V2 and SegFormer. Both feed a 30,000-step retraining in gsplat, which exchanges rendered and repaired views with a gap-filling step and produces the final splat with a separate sky dome." /></a>
+      </figure>
+    </section>
+
+    <section id="gap-filling">
+      <h2>Filling the Gaps</h2>
+      <p>
+        No photo shows the scene from above or away from the path. Twice during retraining, 288 such views are rendered and repaired by Difix, a diffusion model from NVIDIA. Difix cleans up a slightly broken view well, but invents detail when a view is badly broken. LPIPS, a measure of how different two images look, catches those cases: the most heavily changed views are dropped, and the rest are added to the training photos.
+      </p>
+      <figure class="media wide">
+        <a href="../images/courtyard-gap-filling.webp"><img src="../images/courtyard-gap-filling.webp" width="2000" height="680" loading="lazy" decoding="async"
+             alt="Gap-filling flowchart with two example views. Difix repairs both rendered views. The first, with an LPIPS change of 0.29, is kept. The second, with a change of 0.50, is full of invented black sticks and is dropped. 242 and 244 views were kept in the two rounds, and 46 and 44 were dropped." /></a>
+      </figure>
+    </section>
+
+    <section id="before-after">
+      <h2>Before and After</h2>
+      <figure class="media">
+        <img src="../images/courtyard-before-after-haze.webp" width="1400" height="788" loading="lazy" decoding="async"
+             alt="The same raised view before and after retraining. Before, haze covers the residence hall and Kiewit Hall. After, both buildings are clear." />
+        <figcaption>Haze: the sky is now modelled separately, behind the scene.</figcaption>
+      </figure>
+      <figure class="media">
+        <img src="../images/courtyard-before-after-depth.webp" width="1400" height="788" loading="lazy" decoding="async"
+             alt="The courtyard from above the photo path before and after retraining. Before, the brick building on the right is smeared. After, its edges are straight." />
+        <figcaption>Smearing: depth maps place the brick building&rsquo;s surfaces at the right distance.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <h2>Results and Limits</h2>
+      <p>
+        Along the photo path, quality stayed about the same: PSNR was 21.95 dB before and 21.81 dB after, measured on 203 photos that were also used in training. Away from the path there are no photos to measure against, so the improvement there is judged by eye. Trees are still blurry, and some streaks and dark patches remain on the ground.
+      </p>
+    </section>
+
+  </div>
+
+  <footer>
+    <a href="../index.html">Back to portfolio</a>
+  </footer>
+
+</main>
+
+<script>
+  /* YouTube thumbnail becomes the player on click. */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a.yt[data-yt]');
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.className = 'yt-frame';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + link.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    frame.title = link.getAttribute('aria-label').replace(/^Play video: /, '');
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    link.parentNode.replaceChild(frame, link);
+    frame.focus();
+  });
+
+  /* Copy the BibTeX. */
+  (function () {
+    var btn = document.getElementById('copy-bib');
+    var pre = document.getElementById('bibtex');
+    if (!btn || !pre) return;
+    if (!navigator.clipboard) { btn.hidden = true; return; }
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      });
+    });
+  })();
+
+  /* Theme toggle, shared with the main page through localStorage. */
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var current = root.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+</script>
+<script>
+  /* Register the caching service worker (sw.js) for faster repeat visits. */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
