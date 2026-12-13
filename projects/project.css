@@ -195,6 +195,7 @@ section p strong { color: var(--ink); font-weight: 600; }
 /* Project videos: full width, one after the other. */
 .videos { display: grid; gap: 18px; max-width: 760px; margin: 34px auto 0; padding-top: 0; }
 .videos .yt img { width: 100%; }
+.videos.pair { grid-template-columns: 1fr 1fr; max-width: none; }
 
 /* YouTube: thumbnail link first, player only on click. */
 .yt { position: relative; display: block; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
@@ -234,7 +235,7 @@ footer {
   .topbar-inner, .page { padding: 0 16px; }
   .head { padding-top: 32px; }
   .head h1 { font-size: 25px; }
-  .media.pair, .stats { grid-template-columns: 1fr; }
+  .media.pair, .videos.pair, .stats { grid-template-columns: 1fr; }
   .buttons a, .back, .theme-toggle { min-height: 44px; }
   .theme-toggle { width: 44px; }
 }
